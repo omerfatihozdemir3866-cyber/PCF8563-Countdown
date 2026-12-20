@@ -6,6 +6,8 @@ Donanım sayacını 1 µs ile 255 dakika arasındaki istekler için planlar. Sü
 
 **Deneysel 0.3.2.** Yazmaçlar yazılımla taklit edildi. Fiziksel PCF8563 testi henüz yapılmadı.
 
+**Yerel saat.** Modülde UTC saklanır. Saati yazdıran örnekler yerel saati, yanında UTC ile gösterir: `2026-12-20 18:00:00 (UTC 2026-12-20 15:00:00)`. Saat farkını kodun başındaki `UTC_OFFSET_MINUTES` satırından dakika olarak ayarla. Varsayılan 180'dir (Türkiye, UTC+3). Yalnızca UTC için 0 yaz. Yaz saati uygulanan ülkelerde değeri elle değiştirmek gerekir.
+
 ## Telefonla Wi-Fi kurulumu
 
 1. Yalnızca [PhoneSetup örneği](examples/PhoneSetup/PhoneSetup.ino) için Arduino Kütüphane Yöneticisi'nden **WiFiManager** (tzapu, 2.0.17) kur. Yüklemeden önce modülü ve pinleri doğrula. Bu örnek NTP yanıtından sonra RTC'ye UTC yazar.

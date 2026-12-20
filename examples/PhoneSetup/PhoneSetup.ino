@@ -1,3 +1,4 @@
+#define UTC_OFFSET_MINUTES 180                // Display only: Türkiye UTC+3 = 180, UTC = 0
 // Optional example. Install WiFiManager by tzapu (2.0.17).
 // Use a trusted serial console at 115200 to see the temporary setup key.
 #include <WiFi.h>
@@ -5,6 +6,7 @@
 #include <esp_system.h>
 #include "ClockPortal.h"
 #include "Retry.h"
+#include "LocalTime.h"
 
 #include <PCF8563CountdownTime.h>
 pcf8563countdown_time::AutoClock service;
@@ -16,11 +18,10 @@ void startClock() {
 
 void printClock() {
   pcf8563countdown_time::DateTime t;
-  if (service.read(t))
-    Serial.printf("%04u-%02u-%02u %02u:%02u:%02u UTC\n", unsigned(t.year),
-                  unsigned(t.month), unsigned(t.day), unsigned(t.hour),
-                  unsigned(t.minute), unsigned(t.second));
-  else Serial.println("RTC unavailable");
+  if (service.read(t)) {
+    printLocalAndUtc(t.epoch());
+    Serial.println();
+  } else Serial.println("RTC unavailable");
 }
 
 void handleTime(bool online) {
