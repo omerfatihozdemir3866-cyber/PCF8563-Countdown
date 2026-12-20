@@ -4,6 +4,7 @@
 #include <WiFiManager.h>
 #include <esp_system.h>
 #include "ClockPortal.h"
+#include "Retry.h"
 
 #include <PCF8563CountdownTime.h>
 pcf8563countdown_time::AutoClock service;
@@ -67,14 +68,20 @@ void loop() {
   static uint32_t report = 0;
   if (millis() - report >= 1000UL) {
     report = millis();
-    if (manager.getConfigPortalActive()) {
+    static SavedNetworkRetry retry;
+    const bool portal = manager.getConfigPortalActive();
+    const bool online = WiFi.status() == WL_CONNECTED;
+    if (retry.due(report, portal, online) && manager.getWiFiIsSaved()) {
+      WiFi.begin();  // saved station credentials, no new portal or blocking wait
+    }
+    if (portal) {
       static uint32_t reminder = 0;
       if (millis() - reminder >= 15000UL) {
         reminder = millis();
         announcePortal();
       }
     } else {
-      handleTime(WiFi.status() == WL_CONNECTED);
+      handleTime(online);
     }
     printClock();
   }

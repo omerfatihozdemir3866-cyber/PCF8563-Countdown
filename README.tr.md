@@ -4,7 +4,7 @@
 
 Donanım sayacını 1 µs ile 255 dakika arasındaki istekler için planlar. Süre tam sayıda tik olacak şekilde yukarı yuvarlanır. İlk örnek mevcut sayaç ayarını değiştirir. Tekrarlanan olaylar tek bayrakta birleşebilir. Alarm bayrağı korunur.
 
-**Deneysel 0.3.1.** Yazmaçlar yazılımla taklit edildi. Fiziksel PCF8563 testi henüz yapılmadı.
+**Deneysel 0.3.2.** Yazmaçlar yazılımla taklit edildi. Fiziksel PCF8563 testi henüz yapılmadı.
 
 ## Telefonla Wi-Fi kurulumu
 
@@ -12,14 +12,15 @@ Donanım sayacını 1 µs ile 255 dakika arasındaki istekler için planlar. Sü
 2. Seri monitörü 115200 baud ile aç ve kartı yeniden başlat. Kayıtlı ağa bağlanamazsa seri monitördeki `RTC-Clock-Setup-…` ağına telefonla katıl. Aynı ekranda yazan geçici anahtarı kullan. Telefon internet olmadığı için uyarırsa bağlı kal.
 3. Sayfa açılmazsa [192.168.4.1](http://192.168.4.1/) adresini aç. TR / EN ile dili seç. 2,4 GHz ağını seçip parolanı gir ve **Bağlan** düğmesine dokun. Bilgiler ESP32'de saklanır. Ev ağının şifresi kaynak koduna yazılmaz.
 4. Kurulum süresi 180 saniyedir. Gerekirse kartı yeniden başlat. Geçerli RTC saati portal açıkken ve internet yokken okunur. Seri çıktıyı paylaşma. Telefonla kurulum henüz fiziksel kart üzerinde denenmedi.
+5. Portal kapandığında veya bağlantı kesildiğinde PhoneSetup kayıtlı ağı hemen, ardından 30 saniyede bir dener. Portal açıkken ek deneme yapmaz. Ağ kaydı yoksa kurulum için kartı yeniden başlat.
 
 ## Kurulum ve kullanım
 
-1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/PCF8563-Countdown/archive/refs/tags/v0.3.1.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
+1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/PCF8563-Countdown/archive/refs/tags/v0.3.2.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
 2. PCF8563 modelini kart üzerindeki işaretten doğrula. Tek başına 0x51 adresi yeterli değildir. SDA, SCL, ortak GND, güç ve sinyal seviyelerini modülün belgesine göre kontrol et. ESP32 sinyal uçlarına doğrudan 5 V bağlama.
 3. QuickStart örneğini aç. Seri monitörde 115200 baud seç. Dönüş değerlerini kontrol et.
 
-## Otomatik saat eşitleme (0.3.1)
+## Otomatik saat eşitleme (0.3.2)
 
 [AutoSync örneği](examples/AutoSync/AutoSync.ino) tek başına çalışır. QuickStart eski davranışını korur. Wi-Fi ayarlarını yalnızca kendi kopyana gir. Boş bırakırsan sadece RTC kullanılır. Kartın saatini değiştirmeden önce modül modelini doğrula.
 
