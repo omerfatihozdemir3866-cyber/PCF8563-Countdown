@@ -4,7 +4,7 @@
 
 Donanım sayacını 1 µs ile 255 dakika arasındaki istekler için planlar. Süre tam sayıda tik olacak şekilde yukarı yuvarlanır. İlk örnek mevcut sayaç ayarını değiştirir. Tekrarlanan olaylar tek bayrakta birleşebilir. Alarm bayrağı korunur.
 
-**Deneysel 0.3.2.** Yazmaçlar yazılımla taklit edildi. Fiziksel PCF8563 testi henüz yapılmadı.
+**Deneysel 0.3.3.** Yazmaçlar yazılımla taklit edildi. Fiziksel PCF8563 testi henüz yapılmadı.
 
 **Yerel saat.** Modülde UTC saklanır. Saati yazdıran örnekler yerel saati, yanında UTC ile gösterir: `2026-12-20 18:00:00 (UTC 2026-12-20 15:00:00)`. Saat farkını kodun başındaki `UTC_OFFSET_MINUTES` satırından dakika olarak ayarla. Varsayılan 180'dir (Türkiye, UTC+3). Yalnızca UTC için 0 yaz. Yaz saati uygulanan ülkelerde değeri elle değiştirmek gerekir.
 
@@ -18,11 +18,11 @@ Donanım sayacını 1 µs ile 255 dakika arasındaki istekler için planlar. Sü
 
 ## Kurulum ve kullanım
 
-1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/PCF8563-Countdown/archive/refs/tags/v0.3.2.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
+1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/PCF8563-Countdown/archive/refs/tags/v0.3.3.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
 2. PCF8563 modelini kart üzerindeki işaretten doğrula. Tek başına 0x51 adresi yeterli değildir. SDA, SCL, ortak GND, güç ve sinyal seviyelerini modülün belgesine göre kontrol et. ESP32 sinyal uçlarına doğrudan 5 V bağlama.
 3. QuickStart örneğini aç. Seri monitörde 115200 baud seç. Dönüş değerlerini kontrol et.
 
-## Otomatik saat eşitleme (0.3.2)
+## Otomatik saat eşitleme (0.3.3)
 
 [AutoSync örneği](examples/AutoSync/AutoSync.ino) tek başına çalışır. QuickStart eski davranışını korur. Wi-Fi ayarlarını yalnızca kendi kopyana gir. Boş bırakırsan sadece RTC kullanılır. Kartın saatini değiştirmeden önce modül modelini doğrula.
 
